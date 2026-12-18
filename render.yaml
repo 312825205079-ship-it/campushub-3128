@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: campushub
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: MENTOR_INVITE_CODE
+        sync: false        # set your own secret code in the Render dashboard
+      - key: ANTHROPIC_API_KEY
+        sync: false        # optional: enables the Claude AI assistant

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>CampusHub | Student Productivity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon">✦</div><div><strong>CampusHub</strong><small>STUDENT PRODUCTIVITY HUB</small></div></div>
+  <button class="icon-btn" id="themeQuick" aria-label="Toggle theme">☾</button>
+</header>
+<main class="app">
+  <section class="welcome">
+    <div><span class="eyebrow">YOUR DAILY WORKSPACE</span><h1>Stay focused.<br><span>Achieve more.</span></h1><p>Plan your work, learn together and take mindful breaks.</p></div>
+    <div class="welcome-art">✦</div>
+  </section>
+  <section class="stats-grid">
+    <article class="stat"><span>Tasks done</span><b id="statDone">0</b><small>This session</small></article>
+    <article class="stat"><span>Focus XP</span><b id="statXP">120</b><small>Keep going!</small></article>
+    <article class="stat"><span>Study streak</span><b id="statStreak">3 days</b><small>Great consistency</small></article>
+  </section>
+
+  <section class="page active" id="page-tasks">
+    <div class="section-heading"><div><span class="eyebrow">T1 · PLAN YOUR DAY</span><h2>My Tasks</h2></div><span class="pill blue" id="taskCount">0 tasks</span></div>
+    <form id="taskForm" class="panel form-row"><input id="taskInput" placeholder="What do you need to do?" required maxlength="100"><select id="taskPriority" aria-label="Priority"><option>Normal</option><option>High</option><option>Low</option></select><button class="primary" type="submit">＋ Add</button></form>
+    <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">Pending</button><button class="filter" data-filter="done">Completed</button></div>
+    <div id="taskList" class="panel list-panel"></div>
+  </section>
+
+  <section class="page" id="page-ai">
+    <div class="section-heading"><div><span class="eyebrow">T2 · LEARN SMARTER</span><h2>AI Study Assistant</h2></div><span class="pill purple">Study mode</span></div>
+    <div class="ai-hero"><div class="ai-orb">✧</div><div><h3>How can I help you?</h3><p>Ask a study question or choose a quick prompt.</p></div></div>
+    <div class="quick-prompts"><button class="prompt">Explain a topic simply</button><button class="prompt">Create a study plan</button><button class="prompt">Give me a quiz</button></div>
+    <div class="chat panel" id="chatBox"><div class="message bot"><b>CampusHub</b><p>Hello! I'm your study companion. Ask me a question to get started.</p></div></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Type your study question..." required><button class="primary">Send ➤</button></form>
+    <p class="hint">Demo assistant: responses are generated from built-in study guidance; internet AI is not connected.</p>
+  </section>
+
+  <section class="page" id="page-peers">
+    <div class="section-heading"><div><span class="eyebrow">T3 · LEARN TOGETHER</span><h2>Study Peers</h2></div><span class="pill green">Community</span></div>
+    <div class="panel peer-summary"><div><span class="eyebrow">YOUR POSITION</span><h2>#04 <small>in this demo</small></h2><p>Stay consistent and earn more XP.</p></div><div class="trophy">🏆</div></div>
+    <h3 class="subhead">Weekly leaderboard</h3><div class="panel" id="leaderboard"></div>
+    <h3 class="subhead">Study groups</h3><div class="group-grid"><article class="panel group"><div class="group-icon">💻</div><b>Web Development</b><p>HTML, CSS & JavaScript</p><button class="outline join">Join group</button></article><article class="panel group"><div class="group-icon">🛡️</div><b>Cyber Security</b><p>Security fundamentals</p><button class="outline join">Join group</button></article></div>
+  </section>
+
+  <section class="page" id="page-mentor">
+    <div class="section-heading"><div><span class="eyebrow">MENTOR CONNECT</span><h2>Mentor Chat</h2></div><span class="pill green">Live chat</span></div>
+    <div class="ai-hero"><div class="ai-orb">♧</div><div><h3>Learn with your mentor</h3><p>Sign in as a student or mentor to chat in real time.</p></div></div>
+    <div class="panel stack" id="mentorAuth">
+      <h3>Account access</h3>
+      <label for="mentorRole">Account type</label><select id="mentorRole"><option value="student">Student account</option><option value="mentor">Mentor account (invite code required)</option></select>
+      <input id="mentorName" placeholder="Your full name" autocomplete="name"><div id="mentorInviteWrap" hidden><input id="mentorInvite" placeholder="Mentor invite code" autocomplete="off"></div>
+      <input id="mentorEmail" type="email" placeholder="Email address" autocomplete="email" required>
+      <input id="mentorPassword" type="password" placeholder="Password (minimum 8 characters)" autocomplete="current-password" minlength="8" required>
+      <div class="two-col"><button type="button" class="primary" id="mentorLogin">Login</button><button type="button" class="outline" id="mentorRegister">Create account</button></div>
+      <p class="hint">Students can register directly. Mentor accounts need an invite code from the administrator. This uses the same account as the main CampusHub app.</p>
+    </div>
+    <div class="panel hidden" id="mentorPending"><h3>Mentor approval pending</h3><p>Your mentor account has been created. An administrator must approve your mentor role before you can enter the chat.</p><button type="button" class="outline" id="mentorPendingLogout">Logout</button></div>
+    <div class="panel hidden" id="mentorChat">
+      <div class="panel-title"><div><h3 id="mentorRoleLabel">Chat</h3><small id="mentorIdentity" class="hint"></small></div><button class="outline" id="mentorLogout">Logout</button></div>
+      <div class="mentor-messages" id="mentorMessages"><p class="empty">Loading messages…</p></div>
+      <div class="mentor-compose hidden" id="mentorComposer"><input id="mentorMessageInput" placeholder="Type a message…" maxlength="1000"><button class="primary" id="mentorSend">Send ➤</button></div>
+    </div>
+    <p id="mentorStatus" class="hint" role="status">Checking connection…</p>
+    
+  </section>
+
+  <section class="page" id="page-relax">
+    <div class="section-heading"><div><span class="eyebrow">T4 · RESET YOUR MIND</span><h2>Relax & Focus</h2></div><span class="pill orange">Take a break</span></div>
+    <article class="panel highlight">
+      <div class="panel-title"><h3>Screen Time Lock</h3><span class="pill orange" id="lockStatus">Unlocked</span></div>
+      <p>Start a break timer and practise mindful screen use.</p>
+      <label>Lock duration</label><select id="lockDuration"><option value="5">5 Minutes · Quick break</option><option value="15" selected>15 Minutes · Short break</option><option value="25">25 Minutes · Focus lock</option><option value="45">45 Minutes · Deep quiet</option></select>
+      <div class="two-col"><div><label>Unlock PIN</label><input id="unlockPin" type="password" value="1234" maxlength="8" inputmode="numeric"></div><div><label>Daily limit (minutes)</label><input id="dailyLimit" type="number" min="15" max="600" value="120"></div></div>
+      <button class="warning full" id="startLock">Lock screen now</button><div class="timer" id="lockTimer">15:00</div>
+      <div id="unlockArea" class="hidden"><label>Enter PIN to unlock</label><input id="pinEntry" type="password" inputmode="numeric" placeholder="Enter PIN"><button class="primary full" id="unlockBtn">Unlock</button></div>
+      <small class="hint">This is an in-app focus overlay, not an operating-system device lock.</small>
+    </article>
+    <article class="panel">
+      <div class="panel-title"><h3>Relaxing Study Music</h3><span class="pill" id="musicStatus">Stopped</span></div><p>Choose a soundscape for a calmer study session.</p>
+      <label>Soundscape</label><select id="soundscape"><option value="rain">Rain ambience</option><option value="lofi">Warm lo-fi tone</option><option value="focus">Alpha focus hum</option></select>
+      <label>Volume <span id="volumeLabel">35%</span></label><input id="volume" type="range" min="5" max="65" value="35">
+      <button class="primary full" id="musicToggle">▶ Play relaxing sound</button>
+      <small class="hint">A simple generated tone plays while this page remains open.</small>
+    </article>
+    <article class="panel">
+      <div class="panel-title"><h3>Focus Guardrails</h3><span class="pill purple">3d · 120 XP</span></div>
+      <label class="switch-line"><input type="checkbox" id="guardrails" checked> Keep focus guardrails active</label>
+      <form id="ruleForm" class="stack"><input id="ruleName" placeholder="Distraction name" required><select id="ruleCategory"><option>Social Feed</option><option>Entertainment</option><option>Messaging</option></select><button class="outline full">＋ Add distraction rule</button></form>
+      <div id="ruleList"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-title"><h3>Study Tips</h3><span class="pill" id="tipIndex">1 / 4</span></div>
+      <div class="tip-box"><b id="tipTitle">20-20-20 Eye Rule</b><p id="tipText">Every 20 minutes, look at something 20 feet away for 20 seconds.</p></div>
+      <button class="outline full" id="nextTip">Next study tip</button>
+      <form id="tipForm" class="stack"><input id="customTip" placeholder="Write a custom study tip..." required><button class="primary full">Save study tip</button></form>
+      <div id="customTips"></div>
+    </article>
+  </section>
+
+  <section class="page" id="page-alerts">
+    <div class="section-heading"><div><span class="eyebrow">T5 · STAY UPDATED</span><h2>Alerts & Reminders</h2></div><span class="pill blue" id="unreadCount">3 new</span></div>
+    <div class="panel"><div class="panel-title"><h3>Notifications</h3><button class="text-btn" id="markRead">Mark all read</button></div><div id="alertList"></div></div>
+    <form class="panel stack" id="reminderForm"><h3>Create a reminder</h3><input id="reminderText" placeholder="Reminder title" required><input id="reminderTime" type="datetime-local" required><button class="primary full">＋ Save reminder</button></form>
+    <p class="hint">Reminders are stored in this browser. Keep the app open to see in-app notifications.</p>
+  </section>
+
+  <section class="page" id="page-studio">
+    <div class="section-heading"><div><span class="eyebrow">T6 · MAKE IT YOURS</span><h2>Studio</h2></div><span class="pill purple">Personalize</span></div>
+    <div class="panel stack"><h3>Appearance</h3><label>Choose theme</label><div class="theme-options"><button class="theme-choice selected" data-theme="light">☀ Light</button><button class="theme-choice" data-theme="dark">☾ Dark</button></div><label>Accent colour</label><div class="swatches"><button data-color="#2563eb" style="--swatch:#2563eb" aria-label="Blue"></button><button data-color="#7c3aed" style="--swatch:#7c3aed" aria-label="Purple"></button><button data-color="#0f9f79" style="--swatch:#0f9f79" aria-label="Green"></button><button data-color="#e16b35" style="--swatch:#e16b35" aria-label="Orange"></button></div></div>
+    <div class="panel stack"><h3>App preferences</h3><label class="switch-line"><input type="checkbox" id="compactMode"> Compact layout</label><label class="switch-line"><input type="checkbox" id="soundEffects" checked> Interface sound preference</label><button class="outline full" id="exportData">Export my app data</button><button class="danger full" id="resetData">Reset demo data</button></div>
+    <div class="panel about"><div class="brand-icon">✦</div><h3>CampusHub</h3><p>Student productivity companion · Project 26T-M2-AD-P03</p><small>Six interactive modules in one mobile-friendly web app.</small></div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-item active" data-page="tasks"><span>☷</span><small>Tasks</small></button>
+  <button class="nav-item" data-page="ai"><span>✧</span><small>AI</small></button>
+  <button class="nav-item" data-page="peers"><span>♧</span><small>Peers</small></button>
+  <button class="nav-item" data-page="mentor"><span>♧</span><small>Mentor</small></button>
+  <button class="nav-item" data-page="relax"><span>☁</span><small>Relax</small></button>
+  <button class="nav-item" data-page="alerts"><span>♢</span><small>Alerts</small></button>
+  <button class="nav-item" data-page="studio"><span>⚙</span><small>Studio</small></button>
+</nav>
+<div id="focusOverlay" class="focus-overlay hidden"><div class="focus-card"><div class="lock-symbol">◉</div><span class="eyebrow">FOCUS TIME</span><h2>Take a mindful break</h2><div id="overlayTimer" class="big-timer">15:00</div><p>Your focus session is active. Enter your PIN when the timer ends or to stop early.</p><input id="overlayPin" type="password" inputmode="numeric" placeholder="Unlock PIN"><button class="primary full" id="overlayUnlock">Unlock screen</button><small id="overlayMessage">Enjoy your quiet time.</small></div></div>
+<script src="app.js"></script>
+<script type="module" src="mentor.js"></script>
+</body></html>

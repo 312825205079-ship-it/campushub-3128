@@ -1,0 +1,13 @@
+{
+  "appId": "com.campushub.app",
+  "appName": "CampusHub",
+  "webDir": "www",
+  "server": {
+    "url": "https://YOUR-APP.onrender.com",
+    "cleartext": false,
+    "errorPath": "index.html"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
