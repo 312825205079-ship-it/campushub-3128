@@ -5,3 +5,18 @@
 @media(max-width:420px){.app{padding-left:12px;padding-right:12px}.welcome{padding:19px}.welcome h1{font-size:25px}.welcome-art{font-size:75px;margin-right:0}.stats-grid{gap:7px}.stat{padding:10px 8px}.stat b{font-size:20px}.stat span,.stat small{font-size:9px}.form-row{flex-wrap:wrap}.form-row input{flex-basis:100%}.form-row select{flex:1}.two-col{gap:7px}.panel{padding:14px}.group-grid{gap:8px}}
 /* Mentor Connect */
 .mentor-messages{height:330px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px;margin:14px 0}.mentor-message{max-width:88%;background:var(--card);border:1px solid var(--line);border-radius:13px 13px 13px 4px;padding:9px 11px;margin:8px 0;box-shadow:var(--shadow);overflow-wrap:anywhere}.mentor-message.mine{margin-left:auto;background:var(--soft);border-radius:13px 13px 4px 13px}.mentor-message b{font-size:11px}.mentor-message b small{font-size:9px;color:var(--muted);margin-left:5px}.mentor-message p{margin:4px 0;color:var(--ink);font-size:13px;white-space:pre-wrap}.mentor-message time{font-size:9px;color:var(--muted)}.mentor-compose{display:flex;gap:8px}.mentor-compose input{flex:1;min-width:0}.error-text{color:#d34b55!important}.nav-item[data-page="mentor"] span{font-size:20px}
+
+/* Workspace page navigation */
+body{padding-bottom:110px}
+.page.active{animation:page-enter .24s ease-out}
+@keyframes page-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+body:not(.workspace-first) .welcome,body:not(.workspace-first) .stats-grid{display:none}
+.page-controls{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:var(--shadow)}
+.page-controls button{border-radius:10px;background:var(--primary);color:white;padding:11px 13px;font-weight:700;white-space:nowrap}
+.page-controls button:disabled{opacity:.4;cursor:default}
+.page-picker{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:180px;flex:1}
+.page-picker label{font-size:10px;color:var(--muted);font-weight:700}
+.page-picker select{padding:5px 6px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+
+.workspace-back{display:inline-block;margin:4px 0 12px;color:var(--primary);font-weight:700;text-decoration:none}

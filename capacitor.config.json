@@ -8,6 +8,8 @@
     "errorPath": "index.html"
   },
   "android": {
-    "allowMixedContent": false
-  }
+    "allowMixedContent": false,
+    "backgroundColor": "#F5F3FF"
+  },
+  "backgroundColor": "#F5F3FF"
 }

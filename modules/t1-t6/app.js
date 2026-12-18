@@ -47,8 +47,22 @@ $('#taskForm').addEventListener('submit',e=>{e.preventDefault();tasks.unshift({i
 $('#taskList').addEventListener('change',e=>{if(e.target.dataset.check){let t=tasks.find(x=>x.id==e.target.dataset.check);t.done=e.target.checked;save();renderTasks()}});
 $('#taskList').addEventListener('click',e=>{if(e.target.dataset.delete){tasks=tasks.filter(t=>t.id!=e.target.dataset.delete);save();renderTasks()}});
 $$('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('.filter').forEach(x=>x.classList.toggle('active',x===b));renderTasks()});
-$$('.nav-item').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function showPage(name){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'})}
+const pages=[...document.querySelectorAll('.page')].map(p=>p.id.slice(5));
+let pageIndex=0;
+function showPage(name){
+ const index=pages.indexOf(name);if(index<0)return;
+ pageIndex=index;
+ $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+ document.body.classList.toggle('workspace-first',index===0);
+ $('#pageSelect').value=name;
+ $('#pagePosition').textContent='Page '+(index+1)+' of '+pages.length;
+ $('#prevPage').disabled=index===0;$('#nextPage').disabled=index===pages.length-1;
+ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+$('#prevPage').onclick=()=>showPage(pages[pageIndex-1]);
+$('#nextPage').onclick=()=>showPage(pages[pageIndex+1]);
+$('#pageSelect').onchange=e=>showPage(e.target.value);
+showPage(pages[0]);
 function addAlert(title,body){alerts.unshift({title,body,time:new Date().toLocaleString(),read:false});save();renderAlerts()}
 function renderRules(){$('#ruleList').innerHTML=rules.map((r,i)=>`<div class="rule-row"><div class="rule-info"><b>${escapeHTML(r.name)}</b><small>${escapeHTML(r.category)} · ${r.blocked?'Blocked':'Allowed'}</small></div><button class="outline" data-toggle="${i}">Toggle</button><button class="danger" data-remove="${i}">Remove</button></div>`).join('')}
 $('#ruleForm').onsubmit=e=>{e.preventDefault();rules.push({name:$('#ruleName').value.trim(),category:$('#ruleCategory').value,blocked:true});$('#ruleName').value='';save();renderRules()};

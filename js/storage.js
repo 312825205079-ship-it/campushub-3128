@@ -34,12 +34,23 @@ const ring=(p,size=140)=>`<svg viewBox="0 0 120 120" width="${size}" height="${s
 const taskRow=(t,edit)=>`<li class="task ${t.done?'done':''} ${isOverdue(t)?'late':''}"><input type="checkbox" class="chk" data-id="${t.id}" ${t.done?'checked':''} aria-label="Complete ${esc(t.title)}"><div class="tx"><b>${esc(t.title)}</b><small>${esc(t.subject)}, due ${fmt(t.due)}</small></div><span class="pri ${t.priority}">${t.priority}</span>${edit?`<button class="btn sm ghost" data-edit="${t.id}">Edit</button><button class="btn sm danger" data-del="${t.id}">Delete</button>`:''}</li>`;
 const charts={};
 function chart(id,cfg){charts[id]?.destroy();charts[id]=new Chart($('#'+id),cfg)}
+// Sequential navigation shared by the student and mentor screens.
+function pageStepper(active, links){
+ const i=links.findIndex(x=>x[0]===active);if(i<0)return;
+ document.querySelector('.screen-stepper')?.remove();
+ const nav=document.createElement('nav');nav.className='screen-stepper';nav.setAttribute('aria-label','Page navigation');
+ const make=(index,label)=>{const el=document.createElement(index<0||index>=links.length?'button':'a');
+ el.textContent=label;if(el.tagName==='A')el.href=links[index][0]+'.html';else el.disabled=true;return el};
+ const count=document.createElement('span');count.textContent='Page '+(i+1)+' of '+links.length;
+ nav.append(make(i-1,'← Previous'),count,make(i+1,'Next →'));
+ $('.main').append(nav);
+}
 function shell(active){const u=Auth.require();
 const L=[['dashboard','Dashboard','fa-gauge'],['tasks','Task Management','fa-list-check'],['planner','Study Planner','fa-calendar-check'],['assistant','AI Assistant','fa-robot'],['feedback','Mentor Feedback','fa-comment-dots']];
-$('#side').innerHTML=`<div class="brand"><i class="fa-solid fa-graduation-cap"></i> CampusHub</div><nav>${L.map(l=>`<a href="${l[0]}.html" class="${l[0]==active?'on':''}"><i class="fa-solid ${l[2]}"></i>${l[1]}${l[0]=='feedback'?'<span class="nb" id="nbadge" hidden></span>':''}</a>`).join('')}<a href="profile.html" class="${active=='profile'?'on':''}"><i class="fa-solid fa-user-gear"></i>Profile &amp; Settings</a><a href="#" id="logout"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></nav>`;
+$('#side').innerHTML=`<div class="brand"><i class="fa-solid fa-graduation-cap"></i> CampusHub</div><nav>${L.map(l=>`<a href="${l[0]}.html" class="${l[0]==active?'on':''}"><i class="fa-solid ${l[2]}"></i>${l[1]}${l[0]=='feedback'?'<span class="nb" id="nbadge" hidden></span>':''}</a>`).join('')}<a href="modules/t1-t6/index.html"><i class="fa-solid fa-layer-group"></i> T1–T6 Workspace</a><a href="profile.html" class="${active=='profile'?'on':''}"><i class="fa-solid fa-user-gear"></i>Profile &amp; Settings</a><a href="#" id="logout"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></nav>`;
 $('#top').innerHTML=`<button class="btn ghost sm" id="menu" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button><span class="who"><i class="fa-solid fa-circle-user"></i> ${esc(u.name)}</span>`;
 $('#menu').onclick=()=>$('#side').classList.toggle('open');$('#logout').onclick=e=>{e.preventDefault();Auth.logout()};
-Notify.start('student');return u}
+pageStepper(active,[...L,['profile','Profile']]);Notify.start('student');return u}
 document.addEventListener('change',e=>{if(e.target.matches('.chk')){Tasks.toggle(e.target.dataset.id);window.render&&render()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 

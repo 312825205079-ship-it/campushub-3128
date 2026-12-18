@@ -12,7 +12,7 @@
   <div class="brand"><div class="brand-icon">✦</div><div><strong>CampusHub</strong><small>STUDENT PRODUCTIVITY HUB</small></div></div>
   <button class="icon-btn" id="themeQuick" aria-label="Toggle theme">☾</button>
 </header>
-<main class="app">
+<main class="app"><a class="workspace-back" href="../../dashboard.html">← Student dashboard</a>
   <section class="welcome">
     <div><span class="eyebrow">YOUR DAILY WORKSPACE</span><h1>Stay focused.<br><span>Achieve more.</span></h1><p>Plan your work, learn together and take mindful breaks.</p></div>
     <div class="welcome-art">✦</div>
@@ -116,14 +116,17 @@
   </section>
 </main>
 
-<nav class="bottom-nav" aria-label="Main navigation">
-  <button class="nav-item active" data-page="tasks"><span>☷</span><small>Tasks</small></button>
-  <button class="nav-item" data-page="ai"><span>✧</span><small>AI</small></button>
-  <button class="nav-item" data-page="peers"><span>♧</span><small>Peers</small></button>
-  <button class="nav-item" data-page="mentor"><span>♧</span><small>Mentor</small></button>
-  <button class="nav-item" data-page="relax"><span>☁</span><small>Relax</small></button>
-  <button class="nav-item" data-page="alerts"><span>♢</span><small>Alerts</small></button>
-  <button class="nav-item" data-page="studio"><span>⚙</span><small>Studio</small></button>
+<nav class="page-controls" aria-label="Workspace pages">
+  <button type="button" id="prevPage">← Previous</button>
+  <div class="page-picker"><label for="pageSelect" id="pagePosition">Page 1 of 7</label>
+    <select id="pageSelect">
+      <option value="tasks">Tasks</option><option value="ai">AI Assistant</option>
+      <option value="peers">Study Peers</option><option value="mentor">Mentor Chat</option>
+      <option value="relax">Focus &amp; Relax</option><option value="alerts">Alerts</option>
+      <option value="studio">Studio</option>
+    </select>
+  </div>
+  <button type="button" id="nextPage">Next →</button>
 </nav>
 <div id="focusOverlay" class="focus-overlay hidden"><div class="focus-card"><div class="lock-symbol">◉</div><span class="eyebrow">FOCUS TIME</span><h2>Take a mindful break</h2><div id="overlayTimer" class="big-timer">15:00</div><p>Your focus session is active. Enter your PIN when the timer ends or to stop early.</p><input id="overlayPin" type="password" inputmode="numeric" placeholder="Unlock PIN"><button class="primary full" id="overlayUnlock">Unlock screen</button><small id="overlayMessage">Enjoy your quiet time.</small></div></div>
 <script src="app.js"></script>

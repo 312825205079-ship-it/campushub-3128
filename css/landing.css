@@ -1,46 +1,20 @@
-.btn{transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
-.btn:active{transform:scale(.95)}
-.swap,#dots,#hint{display:none}
-
-@media (max-width:900px){
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-.nav{position:fixed;top:0;left:0;right:0}
-footer{display:none}
-
-#pager{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#pager::-webkit-scrollbar{display:none}
-#pager>section{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:76px 0 84px;view-timeline:--pg inline}
-#pager>section>.wrap{margin-block:auto;width:100%}
-
-#pager .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms);will-change:transform,opacity}
-#pager>section.act .rv{opacity:1;transform:none}
-
-.hero svg{animation:fl 4.5s ease-in-out infinite;will-change:translate}
-#pager>section:not(.act) svg{animation-play-state:paused}
-@keyframes fl{50%{translate:0 -12px}}
-
-@supports (animation-timeline:view()){
-#pager>section>.wrap{animation:pg linear both;animation-timeline:--pg}
-@keyframes pg{0%{opacity:0;transform:scale(.9)}25%{opacity:1;transform:scale(1)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
-}
-
-#dots{display:flex;position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));justify-content:center;gap:8px;z-index:25;pointer-events:none;transition:opacity .2s}
-#dots .d{pointer-events:auto;width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#cfcaf7;transition:width .35s cubic-bezier(.2,.7,.2,1),background .35s}
-#dots .d.on{width:28px;background:var(--p)}
-body:has(input:focus) #dots{opacity:0}
-
-#hint{display:block;position:fixed;right:20px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;color:var(--p);font-weight:700;font-size:.85rem;pointer-events:none;animation:nudge 1.3s ease-in-out infinite;transition:opacity .3s}
-#hint.gone{opacity:0}
-@keyframes nudge{50%{transform:translate3d(8px,0,0)}}
-
+/* Introduction screens */
+#pager > section[hidden]{display:none!important}
+#pager > .page-current{animation:landing-enter .3s ease-out;min-height:calc(100dvh - 150px);display:flex;flex-direction:column;justify-content:center}
+#pager > .page-current > .wrap{width:100%}
+@keyframes landing-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.landing-controls{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e4e0f4;box-shadow:0 -4px 18px #2923500b}
+.landing-controls button{border:0;border-radius:12px;background:var(--p);color:white;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.landing-controls button:disabled{opacity:.38;cursor:default}
+.landing-controls span{font-size:.8rem;color:var(--mut);text-align:center;min-width:68px}
 .auth[data-view=login] #regForm,.auth[data-view=reg] #loginForm{display:none}
-.auth form{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes pop{from{opacity:0;transform:translate3d(0,16px,0) scale(.98)}}
 .swap{display:block;margin-top:14px;text-align:center;font-size:.9rem;color:var(--mut)}
 .swap a{color:var(--p);font-weight:700}
+@media(max-width:900px){
+ .nav{position:relative}
+ #pager > .page-current{min-height:calc(100dvh - 150px)}
 }
+@media(prefers-reduced-motion:reduce){#pager > .page-current{animation:none}}
 
-@media (prefers-reduced-motion:reduce){
-#pager{scroll-behavior:auto}
-#pager .rv{opacity:1;transform:none;transition:none}
-}
+body:has(.landing-controls){padding-bottom:76px}
+.landing-controls{position:fixed;left:0;right:0;bottom:0}

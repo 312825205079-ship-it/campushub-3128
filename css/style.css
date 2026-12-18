@@ -39,3 +39,14 @@ footer{text-align:center;padding:24px;color:var(--mut);font-size:.9rem}
 .toast.sticky{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.toast .x{background:none;border:0;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--mut);padding:0 2px}
 .nb{margin-left:auto;background:#ef4444;color:#fff;border-radius:99px;font-size:.7rem;font-weight:700;padding:1px 8px}.side nav a.on .nb{background:#fff;color:var(--p)}
 #nbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* Page navigation and reduced-motion transitions */
+.main{animation:screen-enter .22s ease-out}
+@keyframes screen-enter{from{opacity:.65}to{opacity:1}}
+.screen-stepper{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:24px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.screen-stepper a,.screen-stepper button{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--p);color:white;text-decoration:none;font:inherit;font-weight:600;border:0}
+.screen-stepper button:disabled{opacity:.4}
+.screen-stepper span{font-size:.8rem;text-align:center}
+@media(prefers-reduced-motion:reduce){.main{animation:none}}
+
+.screen-stepper{position:sticky;bottom:0;z-index:8;background:var(--bg);padding:12px 0 calc(8px + env(safe-area-inset-bottom))}

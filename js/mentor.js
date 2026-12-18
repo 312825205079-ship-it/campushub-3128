@@ -38,6 +38,6 @@ $('#side').innerHTML=`<div class="brand"><i class="fa-solid fa-graduation-cap"><
 $('#top').innerHTML=`<button class="btn ghost sm" id="menu" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button><span class="who"><span class="chip">Mentor</span> <i class="fa-solid fa-circle-user"></i> ${esc(me.name)}</span>`;
 $('#menu').onclick=()=>$('#side').classList.toggle('open');$('#logout').onclick=e=>{e.preventDefault();Auth.logout()};badge();
 addEventListener('storage',e=>{if(/^spai_(chat|assign)/.test(e.key||''))badge()});
-if(typeof Notify!=='undefined')Notify.start('mentor')}
+pageStepper(active,NAV);if(typeof Notify!=='undefined')Notify.start('mentor')}
 const studentSelect=(id,sel,all)=>`<select id="${id}" aria-label="Student">${all?`<option value="">All students</option>`:''}${myStudents().map(s=>`<option value="${esc(s.email)}" ${s.email==sel?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`;
 const noStudents=()=>`<section class="card"><p class="empty">No students are assigned to you yet. Open <a href="mentor-students.html" style="color:var(--p);font-weight:600">Student Management</a> to assign students.</p></section>`;
